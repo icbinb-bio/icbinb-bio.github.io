@@ -24,8 +24,58 @@ export interface ScheduleItem {
   title: string;
   label?: string;
   speaker?: string;
+  href?: string;
   category: 'talk' | 'discussion' | 'poster' | 'break' | 'community';
 }
+
+export interface SpotlightPaper {
+  title: string;
+  href: string;
+  authors: string;
+}
+
+// Listed in presentation order.
+export const spotlightPapers: SpotlightPaper[] = [
+  {
+    title: 'Knowledge graphs beat foundation models for gene perturbation prediction, but only the non-causal ones.',
+    href: 'https://neurips.cc/virtual/2026/169450',
+    authors: 'Sebastien Boyer ⋅ AMIAUD--PLACHY Ilann ⋅ Oliver Bent',
+  },
+  {
+    title: 'Open-Weight MLLMs Cannot Compare What They Cannot Name',
+    href: 'https://neurips.cc/virtual/2026/169426',
+    authors: 'Wenxin Su ⋅ Anna Kreshuk',
+  },
+  {
+    title: 'Treating the Symptom, Missing the Cause: Anatomy of a Scientific Reasoning Failure',
+    href: 'https://neurips.cc/virtual/2026/169436',
+    authors: 'Anna Gogleva ⋅ Martin Balla ⋅ Thomas Charman ⋅ Karl Gemayel',
+  },
+  {
+    title: 'Causal variant underestimation is a major overlooked driver of sequence-to-function model underperformance',
+    href: 'https://neurips.cc/virtual/2026/169406',
+    authors: 'Shiron Drusinsky ⋅ Katherine S Pollard',
+  },
+  {
+    title: 'Misalignments in Generative Protein Design: Thermodynamic Filtering Fails to Predict Specificity',
+    href: 'https://neurips.cc/virtual/2026/169461',
+    authors: 'Safwan Diwan ⋅ Mattias Tolhurst ⋅ Jeff Nivala',
+  },
+  {
+    title: 'Sparse crosscoders identify antibody features gained during fine-tuning of protein language models',
+    href: 'https://neurips.cc/virtual/2026/169457',
+    authors: 'Wiona Glänzer ⋅ Sai Reddy ⋅ Alexander Yermanos',
+  },
+];
+
+const spotlightSlot = (index: number, time: string): ScheduleItem => ({
+  time,
+  label: `Spotlight talk ${index + 1}`,
+  speaker: spotlightPapers[index].authors,
+  title: spotlightPapers[index].title,
+  href: spotlightPapers[index].href,
+  category: 'talk',
+});
 
 export const workshop = {
   name: "I Can't Believe It's Not Better: Failure Modes of AI in Biology",
@@ -109,7 +159,9 @@ export const workshop = {
       category: 'talk',
     },
     { time: '10:30–10:45', title: 'Coffee break', category: 'break' },
-    { time: '10:45–11:30', title: 'Spotlights 1–3', category: 'talk' },
+    spotlightSlot(0, '10:45–11:00'),
+    spotlightSlot(1, '11:00–11:15'),
+    spotlightSlot(2, '11:15–11:30'),
     { time: '11:30–12:45', title: 'Poster session', category: 'poster' },
     { time: '12:45–13:30', title: 'Lunch break', category: 'break' },
     {
@@ -128,7 +180,9 @@ export const workshop = {
     },
     { time: '14:30–15:00', label: 'Invited talk 6', title: 'TBD', category: 'talk' },
     { time: '15:00–15:15', title: 'Coffee break', category: 'break' },
-    { time: '15:15–16:00', title: 'Spotlights 4–6', category: 'talk' },
+    spotlightSlot(3, '15:15–15:30'),
+    spotlightSlot(4, '15:30–15:45'),
+    spotlightSlot(5, '15:45–16:00'),
     { time: '16:00–16:45', title: 'Panel discussion', category: 'discussion' },
     { time: '16:45–17:00', title: 'Closing', category: 'community' },
   ] satisfies ScheduleItem[],

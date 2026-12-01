@@ -3,40 +3,9 @@ import Notice from '../components/Notice.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Section from '../components/Section.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { spotlightPapers } from '../data/workshop';
 
 const neuripsPortalUrl = 'https://neurips.cc/virtual/2026/loc/sydney/workshop/137508';
-const spotlightPapers = [
-  {
-    title: 'Knowledge graphs beat foundation models for gene perturbation prediction, but only the non-causal ones.',
-    href: 'https://neurips.cc/virtual/2026/169450',
-    authors: 'Sebastien Boyer ⋅ AMIAUD--PLACHY Ilann ⋅ Oliver Bent',
-  },
-  {
-    title: 'Open-Weight MLLMs Cannot Compare What They Cannot Name',
-    href: 'https://neurips.cc/virtual/2026/169426',
-    authors: 'Wenxin Su ⋅ Anna Kreshuk',
-  },
-  {
-    title: 'Treating the Symptom, Missing the Cause: Anatomy of a Scientific Reasoning Failure',
-    href: 'https://neurips.cc/virtual/2026/169436',
-    authors: 'Anna Gogleva ⋅ Martin Balla ⋅ Thomas Charman ⋅ Karl Gemayel',
-  },
-  {
-    title: 'Causal variant underestimation is a major overlooked driver of sequence-to-function model underperformance',
-    href: 'https://neurips.cc/virtual/2026/169406',
-    authors: 'Shiron Drusinsky ⋅ Katherine S Pollard',
-  },
-  {
-    title: 'Misalignments in Generative Protein Design: Thermodynamic Filtering Fails to Predict Specificity',
-    href: 'https://neurips.cc/virtual/2026/169461',
-    authors: 'Safwan Diwan ⋅ Mattias Tolhurst ⋅ Jeff Nivala',
-  },
-  {
-    title: 'Sparse crosscoders identify antibody features gained during fine-tuning of protein language models',
-    href: 'https://neurips.cc/virtual/2026/169457',
-    authors: 'Wiona Glänzer ⋅ Sai Reddy ⋅ Alexander Yermanos',
-  },
-];
 ---
 
 <SiteLayout title="Papers | ICBINB-BIO 2026" description="Accepted ICBINB-BIO papers and awards.">

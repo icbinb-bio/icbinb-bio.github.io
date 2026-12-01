@@ -22,6 +22,7 @@ export interface Person {
 export interface ScheduleItem {
   time: string;
   title: string;
+  speaker?: string;
   category: 'talk' | 'discussion' | 'poster' | 'break' | 'community';
 }
 
@@ -84,14 +85,36 @@ export const workshop = {
   ],
   schedule: [
     { time: '08:50–09:00', title: 'Opening talk', category: 'community' },
-    { time: '09:00–09:30', title: 'Invited talk 1', category: 'talk' },
-    { time: '09:30–10:00', title: 'Invited talk 2', category: 'talk' },
-    { time: '10:00–10:30', title: 'Invited talk 3', category: 'talk' },
+    {
+      time: '09:00–09:30',
+      speaker: 'Caroline Uhler',
+      title: 'Causal principles for multi-modal data integration and translation',
+      category: 'talk',
+    },
+    {
+      time: '09:30–10:00',
+      speaker: 'Anshul Kundaje',
+      title: 'Multi-task sequence-to-omics models learn spurious off-target motif associations across cell contexts',
+      category: 'talk',
+    },
+    {
+      time: '10:00–10:30',
+      speaker: 'Hoifung Poon',
+      title: 'Toward Virtual Patient: AI for Accelerating Biomedical Discovery',
+      category: 'talk',
+    },
     { time: '10:30–10:45', title: 'Coffee break', category: 'break' },
     { time: '10:45–11:30', title: 'Spotlights 1–3', category: 'talk' },
     { time: '11:30–12:45', title: 'Poster session', category: 'poster' },
     { time: '12:45–13:30', title: 'Lunch break', category: 'break' },
-    { time: '13:30–15:00', title: 'Invited talks 4–6', category: 'talk' },
+    { time: '13:30–14:00', speaker: 'Barbara Engelhardt', title: 'Title TBD', category: 'talk' },
+    {
+      time: '14:00–14:30',
+      speaker: 'Mona Singh',
+      title: 'When Do Protein Language Models Work Well?',
+      category: 'talk',
+    },
+    { time: '14:30–15:00', title: 'Invited talk 6 (TBD)', category: 'talk' },
     { time: '15:00–15:15', title: 'Coffee break', category: 'break' },
     { time: '15:15–16:00', title: 'Spotlights 4–6', category: 'talk' },
     { time: '16:00–16:45', title: 'Panel discussion', category: 'discussion' },

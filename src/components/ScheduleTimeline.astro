@@ -6,7 +6,10 @@ import { workshop } from '../data/workshop';
   {workshop.schedule.map((item) => (
     <li class:list={['schedule-item', `category-${item.category}`]}>
       <span class="schedule-time">{item.time}</span>
-      <span>{item.title}</span>
+      <span>
+        {item.speaker && <strong class="schedule-speaker">{item.speaker}</strong>}
+        {item.speaker ? <span class="schedule-talk-title">{item.title}</span> : item.title}
+      </span>
     </li>
   ))}
 </ol>

@@ -643,6 +643,15 @@ h2 {
   font-weight: 700;
 }
 
+.schedule-speaker {
+  display: block;
+  color: var(--heading);
+}
+
+.schedule-talk-title {
+  font-style: italic;
+}
+
 .schedule-item.category-break,
 .schedule-item.category-community {
   background: none;

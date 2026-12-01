@@ -37,7 +37,8 @@ export const workshop = {
   venue: {
     month: 'December 11, 2026',
     status: 'Confirmed',
-    detail: 'Sydney, Australia · 8:50 a.m.–5:00 p.m. Australia time',
+    room: 'MRC4.8',
+    detail: 'Sydney, Australia · Room MRC4.8 · 8:50 a.m.–5:00 p.m. Australia time',
     noticeLabel: 'Workshop Date and Time',
     publicDetail: 'The workshop will run from 8:50 a.m. to 5:00 p.m. Australia time.',
   },
@@ -71,7 +72,7 @@ export const workshop = {
       note: '11:59 p.m. AoE',
       tentative: true,
     },
-    { label: 'In-person workshop', value: 'December 11, 2026', note: 'Sydney, Australia · 8:50 a.m.–5:00 p.m. Australia time' },
+    { label: 'In-person workshop', value: 'December 11, 2026', note: 'Sydney, Australia · Room MRC4.8 · 8:50 a.m.–5:00 p.m. Australia time' },
   ],
   topics: [
     'Out-of-distribution generalization and domain shift',

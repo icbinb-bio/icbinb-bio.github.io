@@ -645,10 +645,20 @@ h2 {
 
 .schedule-speaker {
   display: block;
+}
+
+.schedule-speaker-name {
   color: var(--heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.schedule-speaker-name:hover {
+  color: var(--link);
 }
 
 .schedule-talk-title {
+  display: block;
   font-style: italic;
 }
 

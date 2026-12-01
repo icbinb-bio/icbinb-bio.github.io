@@ -1,15 +1,34 @@
 ---
 import { workshop } from '../data/workshop';
+
+const homepageFor = (name: string) =>
+  workshop.speakers
+    .find((person) => person.name === name)
+    ?.links.find((link) => link.label === 'Homepage')?.href;
 ---
 
 <ol class="schedule-list">
-  {workshop.schedule.map((item) => (
-    <li class:list={['schedule-item', `category-${item.category}`]}>
-      <span class="schedule-time">{item.time}</span>
-      <span>
-        {item.speaker && <strong class="schedule-speaker">{item.speaker}</strong>}
-        {item.speaker ? <span class="schedule-talk-title">{item.title}</span> : item.title}
-      </span>
-    </li>
-  ))}
+  {workshop.schedule.map((item) => {
+    const href = item.speaker ? homepageFor(item.speaker) : undefined;
+    const speaker = item.speaker && (href ? (
+      <a class="schedule-speaker-name" href={href} target="_blank" rel="noreferrer">
+        {item.speaker}<span class="visually-hidden"> (opens homepage, external)</span>
+      </a>
+    ) : <span class="schedule-speaker-name">{item.speaker}</span>);
+    return (
+      <li class:list={['schedule-item', `category-${item.category}`]}>
+        <span class="schedule-time">{item.time}</span>
+        {item.label ? (
+          <span>
+            <span class="schedule-speaker">
+              {item.label}: {speaker ?? item.title}
+            </span>
+            {item.speaker && <span class="schedule-talk-title">{item.title}</span>}
+          </span>
+        ) : (
+          <span>{item.title}</span>
+        )}
+      </li>
+    );
+  })}
 </ol>

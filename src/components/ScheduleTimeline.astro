@@ -21,7 +21,11 @@ const homepageFor = (name: string) =>
         {item.label ? (
           <span>
             <span class="schedule-speaker">
-              {item.label}: {speaker ?? item.title}
+              {item.label}: {speaker ?? (item.href ? (
+                <a class="schedule-speaker-name" href={item.href} target="_blank" rel="noreferrer">
+                  {item.title}<span class="visually-hidden"> (opens website, external)</span>
+                </a>
+              ) : item.title)}
             </span>
             {item.speaker && (
               <span class="schedule-talk-title">

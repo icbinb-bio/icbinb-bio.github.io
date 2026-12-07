@@ -261,18 +261,6 @@ export const workshop = {
       ],
     },
     {
-      name: 'Mihaela van der Schaar',
-      initials: 'MS',
-      photo: '/images/speakers/mihaela-van-der-schaar.jpg',
-      affiliation: 'University of Cambridge',
-      focus: 'Reality-centric biomedicine',
-      bio: 'Develops machine-learning methods for medicine and directs the Cambridge Centre for AI in Medicine.',
-      links: [
-        { label: 'Homepage', href: 'https://www.vanderschaar-lab.com/prof-mihaela-van-der-schaar/' },
-        { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=DZ3S--MAAAAJ&hl=en' },
-      ],
-    },
-    {
       name: 'Mona Singh',
       initials: 'MS',
       photo: '/images/speakers/mona-singh.jpg',

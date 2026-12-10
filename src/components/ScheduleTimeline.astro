@@ -10,7 +10,18 @@ const homepageFor = (name: string) =>
 <ol class="schedule-list">
   {workshop.schedule.map((item) => {
     const href = item.speaker ? homepageFor(item.speaker) : undefined;
-    const speaker = item.speaker && (href ? (
+    const speaker = item.authors ? (
+      <span>
+        {item.authors.map((author, i) => (
+          <>
+            {i > 0 && ' ⋅ '}
+            {author === item.presenter
+              ? <span class="schedule-speaker-name">{author}</span>
+              : author}
+          </>
+        ))}
+      </span>
+    ) : item.speaker && (href ? (
       <a class="schedule-speaker-name" href={href} target="_blank" rel="noreferrer">
         {item.speaker}<span class="visually-hidden"> (opens homepage, external)</span>
       </a>

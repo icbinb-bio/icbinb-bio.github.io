@@ -24,6 +24,9 @@ export interface ScheduleItem {
   title: string;
   label?: string;
   speaker?: string;
+  // For multi-author talks: the author list, with the presenter shown in bold.
+  authors?: string[];
+  presenter?: string;
   href?: string;
   category: 'talk' | 'discussion' | 'poster' | 'break' | 'community';
 }
@@ -32,50 +35,66 @@ export interface SpotlightPaper {
   title: string;
   href: string;
   authors: string;
+  presenter: string;
 }
 
 // Listed in presentation order.
 export const spotlightPapers: SpotlightPaper[] = [
   {
-    title: 'Knowledge graphs beat foundation models for gene perturbation prediction, but only the non-causal ones.',
-    href: 'https://neurips.cc/virtual/2026/169450',
-    authors: 'Sebastien Boyer ⋅ AMIAUD--PLACHY Ilann ⋅ Oliver Bent',
+    title: 'Treating the Symptom, Missing the Cause: Anatomy of a Scientific Reasoning Failure',
+    href: 'https://neurips.cc/virtual/2026/169436',
+    authors: 'Anna Gogleva ⋅ Martin Balla ⋅ Thomas Charman ⋅ Karl Gemayel',
+    presenter: 'Anna Gogleva',
   },
   {
     title: 'Open-Weight MLLMs Cannot Compare What They Cannot Name',
     href: 'https://neurips.cc/virtual/2026/169426',
     authors: 'Wenxin Su ⋅ Anna Kreshuk',
+    presenter: 'Wenxin Su',
   },
   {
-    title: 'Treating the Symptom, Missing the Cause: Anatomy of a Scientific Reasoning Failure',
-    href: 'https://neurips.cc/virtual/2026/169436',
-    authors: 'Anna Gogleva ⋅ Martin Balla ⋅ Thomas Charman ⋅ Karl Gemayel',
+    title: 'Knowledge graphs beat foundation models for gene perturbation prediction, but only the non-causal ones.',
+    href: 'https://neurips.cc/virtual/2026/169450',
+    authors: 'Sebastien Boyer ⋅ AMIAUD--PLACHY Ilann ⋅ Oliver Bent',
+    presenter: 'Sebastien Boyer',
   },
   {
     title: 'Causal variant underestimation is a major overlooked driver of sequence-to-function model underperformance',
     href: 'https://neurips.cc/virtual/2026/169406',
     authors: 'Shiron Drusinsky ⋅ Katherine S Pollard',
+    presenter: 'Shiron Drusinsky',
   },
   {
     title: 'Misalignments in Generative Protein Design: Thermodynamic Filtering Fails to Predict Specificity',
     href: 'https://neurips.cc/virtual/2026/169461',
     authors: 'Safwan Diwan ⋅ Mattias Tolhurst ⋅ Jeff Nivala',
+    presenter: 'Safwan Diwan',
   },
   {
     title: 'Sparse crosscoders identify antibody features gained during fine-tuning of protein language models',
     href: 'https://neurips.cc/virtual/2026/169457',
     authors: 'Wiona Glänzer ⋅ Sai Reddy ⋅ Alexander Yermanos',
+    presenter: 'Wiona Glänzer',
   },
 ];
 
-const spotlightSlot = (index: number, time: string): ScheduleItem => ({
-  time,
-  label: `Spotlight talk ${index + 1}`,
-  speaker: spotlightPapers[index].authors,
-  title: spotlightPapers[index].title,
-  href: spotlightPapers[index].href,
-  category: 'talk',
-});
+const spotlightSlot = (index: number, time: string): ScheduleItem => {
+  const paper = spotlightPapers[index];
+  const authors = paper.authors.split(' ⋅ ');
+  if (!authors.includes(paper.presenter)) {
+    throw new Error(`Presenter ${paper.presenter} is not an author of "${paper.title}"`);
+  }
+  return {
+    time,
+    label: `Spotlight talk ${index + 1}`,
+    speaker: paper.authors,
+    authors,
+    presenter: paper.presenter,
+    title: paper.title,
+    href: paper.href,
+    category: 'talk',
+  };
+};
 
 export const workshop = {
   name: "I Can't Believe It's Not Better: Failure Modes of AI in Biology",
